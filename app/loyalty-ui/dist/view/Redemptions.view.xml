@@ -1,0 +1,362 @@
+<mvc:View
+    controllerName="loyalty.ui.loyaltyui.controller.Redemptions"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="redemptionsPage"
+        showHeader="false">
+
+        <content>
+
+            <VBox
+                id="redemptionsContainer"
+                class="sapUiMediumMargin">
+
+                <!-- ================================================= -->
+                <!-- HEADER -->
+                <!-- ================================================= -->
+
+                <HBox
+                    id="redemptionsHeader"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox
+                        id="redemptionsHeaderText">
+
+                        <Title
+                            id="redemptionsTitle"
+                            text="Reward Redemptions"
+                            level="H1"/>
+
+                        <Text
+                            id="redemptionsSubtitle"
+                            text="View customer reward redemptions and points used"/>
+
+                    </VBox>
+
+
+                    <HBox
+                        id="redemptionsHeaderButtons">
+
+                        <Button
+                            id="refreshRedemptionsButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            press=".onRefresh"
+                            class="sapUiSmallMarginEnd"/>
+
+                        <Button
+                            id="backToDashboardButton"
+                            text="Back to Dashboard"
+                            icon="sap-icon://home"
+                            type="Transparent"
+                            press=".onBackToDashboard"/>
+
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- ================================================= -->
+                <!-- REDEMPTION OVERVIEW -->
+                <!-- ================================================= -->
+
+                <Title
+                    id="redemptionOverviewTitle"
+                    text="Redemption Overview"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"/>
+
+
+                <HBox
+                    id="redemptionSummaryCards"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Stretch"
+                    class="sapUiSmallMarginBottom">
+
+
+                    <!-- ============================================= -->
+                    <!-- TOTAL REDEMPTIONS -->
+                    <!-- ============================================= -->
+
+                    <VBox
+                        id="totalRedemptionsCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="totalRedemptionsContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="totalRedemptionsInformation">
+
+                                <Text
+                                    id="totalRedemptionsLabel"
+                                    text="TOTAL REDEMPTIONS"
+                                    class="cardLabel"/>
+
+                                <!-- IMPORTANT: redemption> -->
+
+                                <ObjectNumber
+                                    id="totalRedemptionsNumber"
+                                    number="{redemption>/summary/totalRedemptions}"
+                                    unit="Redemptions"
+                                    emphasized="true"/>
+
+                                <Text
+                                    id="totalRedemptionsDescription"
+                                    text="Rewards redeemed by customers"/>
+
+                            </VBox>
+
+
+                            <core:Icon
+                                id="totalRedemptionsIcon"
+                                src="sap-icon://present"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ============================================= -->
+                    <!-- POINTS USED -->
+                    <!-- ============================================= -->
+
+                    <VBox
+                        id="pointsUsedCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="pointsUsedContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="pointsUsedInformation">
+
+                                <Text
+                                    id="pointsUsedLabel"
+                                    text="POINTS USED"
+                                    class="cardLabel"/>
+
+                                <!-- IMPORTANT: redemption> -->
+
+                                <ObjectNumber
+                                    id="pointsUsedNumber"
+                                    number="{redemption>/summary/totalPointsUsed}"
+                                    unit="Points"
+                                    emphasized="true"/>
+
+                                <Text
+                                    id="pointsUsedDescription"
+                                    text="Total loyalty points redeemed"/>
+
+                            </VBox>
+
+
+                            <core:Icon
+                                id="pointsUsedIcon"
+                                src="sap-icon://favorite"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ============================================= -->
+                    <!-- CUSTOMERS REDEEMING -->
+                    <!-- ============================================= -->
+
+                    <VBox
+                        id="customersRedeemingCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="customersRedeemingContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="customersRedeemingInformation">
+
+                                <Text
+                                    id="customersRedeemingLabel"
+                                    text="CUSTOMERS REDEEMING"
+                                    class="cardLabel"/>
+
+                                <!-- IMPORTANT: redemption> -->
+
+                                <ObjectNumber
+                                    id="customersRedeemingNumber"
+                                    number="{redemption>/summary/customersRedeeming}"
+                                    unit="Customers"
+                                    emphasized="true"/>
+
+                                <Text
+                                    id="customersRedeemingDescription"
+                                    text="Customers using rewards"/>
+
+                            </VBox>
+
+
+                            <core:Icon
+                                id="customersRedeemingIcon"
+                                src="sap-icon://customer"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ================================================= -->
+                <!-- REDEMPTION HISTORY -->
+                <!-- ================================================= -->
+
+                <Title
+                    id="redemptionHistoryTitle"
+                    text="Redemption History"
+                    level="H2"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"/>
+
+
+                <Table
+                    id="redemptionsTable"
+                    width="100%"
+                    items="{redemption>/redemptions}"
+                    growing="true"
+                    growingThreshold="10"
+                    sticky="ColumnHeaders"
+                    noDataText="No redemptions available">
+
+
+                    <!-- ================================================= -->
+                    <!-- COLUMNS -->
+                    <!-- ================================================= -->
+
+                    <columns>
+
+                        <Column
+                            id="redemptionCustomerColumn"
+                            width="22%">
+
+                            <Text
+                                id="redemptionCustomerHeader"
+                                text="Customer"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="redemptionPointsColumn"
+                            width="18%"
+                            hAlign="End">
+
+                            <Text
+                                id="redemptionPointsHeader"
+                                text="Points Used"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="redemptionDateColumn"
+                            width="20%">
+
+                            <Text
+                                id="redemptionDateHeader"
+                                text="Redeem Date"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="redemptionRemarksColumn"
+                            width="40%">
+
+                            <Text
+                                id="redemptionRemarksHeader"
+                                text="Remarks"/>
+
+                        </Column>
+
+                    </columns>
+
+
+                    <!-- ================================================= -->
+                    <!-- ROWS -->
+                    <!-- ================================================= -->
+
+                    <items>
+
+                        <ColumnListItem
+                            id="redemptionListItem">
+
+                            <cells>
+
+                                <!-- CUSTOMER -->
+
+                                <ObjectIdentifier
+                                    id="redemptionCustomer"
+                                    title="{redemption>customerName}"
+                                    text="{redemption>customerEmail}"/>
+
+
+                                <!-- POINTS -->
+
+                                <ObjectNumber
+                                    id="redemptionPoints"
+                                    number="{redemption>pointsUsed}"
+                                    unit="Points"
+                                    state="Warning"
+                                    emphasized="true"/>
+
+
+                                <!-- DATE -->
+
+                                <Text
+                                    id="redemptionDate"
+                                    text="{redemption>redeemDate}"/>
+
+
+                                <!-- REMARKS -->
+
+                                <Text
+                                    id="redemptionRemarks"
+                                    text="{redemption>remarks}"
+                                    wrapping="true"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

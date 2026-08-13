@@ -1,0 +1,378 @@
+<mvc:View
+    controllerName="loyalty.ui.loyaltyui.controller.Transactions"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="transactionsPage"
+        title="Transactions"
+        showHeader="false"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                id="transactionsMainContainer"
+                class="sapUiMediumMargin">
+
+                <!-- ================================================= -->
+                <!-- PAGE HEADER -->
+                <!-- ================================================= -->
+
+                <HBox
+                    id="transactionsHeader"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox
+                        id="transactionsTitleBox">
+
+                        <Title
+                            id="transactionsTitle"
+                            text="Customer Transactions"
+                            level="H2"/>
+
+                        <Text
+                            id="transactionsSubtitle"
+                            text="View customer purchases and earned loyalty points"/>
+
+                    </VBox>
+
+                    <HBox
+                        id="transactionsHeaderButtons"
+                        alignItems="Center">
+
+                        <Button
+                            id="transactionsRefreshButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            type="Default"
+                            press=".onRefresh"
+                            class="sapUiTinyMarginEnd"/>
+
+                        <Button
+                            id="transactionsBackButton"
+                            text="Back to Dashboard"
+                            icon="sap-icon://home"
+                            type="Default"
+                            press=".onBackToDashboard"/>
+
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- ================================================= -->
+                <!-- TRANSACTION OVERVIEW -->
+                <!-- ================================================= -->
+
+                <Title
+                    id="transactionOverviewTitle"
+                    text="Transaction Overview"
+                    level="H3"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+
+                <!-- ================================================= -->
+                <!-- SUMMARY CARDS -->
+                <!-- ================================================= -->
+
+                <HBox
+                    id="transactionSummaryCards"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Stretch"
+                    class="transactionSummaryCards sapUiSmallMarginBottom">
+
+
+                    <!-- ================================================= -->
+                    <!-- TOTAL TRANSACTIONS -->
+                    <!-- ================================================= -->
+
+                    <VBox
+                        id="totalTransactionsCard"
+                        class="transactionSummaryCard">
+
+                        <HBox
+                            id="totalTransactionsCardContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="totalTransactionsText">
+
+                                <Label
+                                    id="totalTransactionsLabel"
+                                    text="TOTAL TRANSACTIONS"
+                                    class="summaryCardLabel"/>
+
+                                <ObjectNumber
+                                    id="totalTransactionsNumber"
+                                    number="{/summary/totalTransactions}"
+                                    unit="Transactions"
+                                    emphasized="true"
+                                    class="summaryCardNumber"/>
+
+                                <Text
+                                    id="totalTransactionsDescription"
+                                    text="Recorded customer purchases"
+                                    class="summaryCardDescription"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="totalTransactionsIcon"
+                                src="sap-icon://cart"
+                                size="2.5rem"
+                                class="summaryCardIcon"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ================================================= -->
+                    <!-- TOTAL PURCHASE AMOUNT -->
+                    <!-- ================================================= -->
+
+                    <VBox
+                        id="totalAmountCard"
+                        class="transactionSummaryCard">
+
+                        <HBox
+                            id="totalAmountCardContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="totalAmountText">
+
+                                <Label
+                                    id="totalAmountLabel"
+                                    text="TOTAL PURCHASE AMOUNT"
+                                    class="summaryCardLabel"/>
+
+                                <ObjectNumber
+                                    id="totalAmountNumber"
+                                    number="{/summary/totalAmount}"
+                                    unit=""
+                                    emphasized="true"
+                                    class="summaryCardNumber"/>
+
+                                <Text
+                                    id="totalAmountDescription"
+                                    text="Total value of purchases"
+                                    class="summaryCardDescription"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="totalAmountIcon"
+                                src="sap-icon://money-bills"
+                                size="2.5rem"
+                                class="summaryCardIcon"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ================================================= -->
+                    <!-- POINTS EARNED -->
+                    <!-- ================================================= -->
+
+                    <VBox
+                        id="totalPointsCard"
+                        class="transactionSummaryCard">
+
+                        <HBox
+                            id="totalPointsCardContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="totalPointsText">
+
+                                <Label
+                                    id="totalPointsLabel"
+                                    text="POINTS EARNED"
+                                    class="summaryCardLabel"/>
+
+                                <ObjectNumber
+                                    id="totalPointsNumber"
+                                    number="{/summary/totalPoints}"
+                                    unit="Points"
+                                    emphasized="true"
+                                    class="summaryCardNumber"/>
+
+                                <Text
+                                    id="totalPointsDescription"
+                                    text="Loyalty points earned"
+                                    class="summaryCardDescription"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="totalPointsIcon"
+                                src="sap-icon://favorite"
+                                size="2.5rem"
+                                class="summaryCardIcon"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ================================================= -->
+                <!-- TRANSACTION HISTORY -->
+                <!-- ================================================= -->
+
+                <Title
+                    id="transactionListTitle"
+                    text="Transaction History"
+                    level="H3"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"/>
+
+
+                <Table
+                    id="transactionsTable"
+                    items="{/transactions}"
+                    growing="true"
+                    growingThreshold="10"
+                    growingScrollToLoad="true"
+                    sticky="ColumnHeaders"
+                    width="100%"
+                    noDataText="No transactions available">
+
+                    <columns>
+
+                        <Column
+                            id="transactionCustomerColumn"
+                            width="20%">
+
+                            <Text
+                                id="transactionCustomerHeader"
+                                text="Customer"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="transactionChannelColumn"
+                            width="15%">
+
+                            <Text
+                                id="transactionChannelHeader"
+                                text="Channel"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="transactionAmountColumn"
+                            width="15%"
+                            hAlign="End">
+
+                            <Text
+                                id="transactionAmountHeader"
+                                text="Amount"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="transactionDateColumn"
+                            width="20%">
+
+                            <Text
+                                id="transactionDateHeader"
+                                text="Transaction Date"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="transactionPointsColumn"
+                            width="20%"
+                            hAlign="End">
+
+                            <Text
+                                id="transactionPointsHeader"
+                                text="Points Earned"/>
+
+                        </Column>
+
+                    </columns>
+
+
+                    <items>
+
+                        <ColumnListItem
+                            id="transactionListItem">
+
+                            <cells>
+
+                                <!-- CUSTOMER -->
+
+                                <ObjectIdentifier
+                                    id="transactionCustomer"
+                                    title="{customerName}"
+                                    text="{customerEmail}"/>
+
+
+                                <!-- CHANNEL -->
+
+                                <ObjectStatus
+                                    id="transactionChannel"
+                                    text="{channel}"
+                                    state="Information"/>
+
+
+                                <!-- AMOUNT -->
+
+                                <ObjectNumber
+                                    id="transactionAmount"
+                                    number="{amount}"
+                                    unit=""
+                                    emphasized="false"/>
+
+
+                                <!-- DATE -->
+
+                                <Text
+                                    id="transactionDate"
+                                    text="{txnDate}"/>
+
+
+                                <!-- POINTS -->
+
+                                <ObjectNumber
+                                    id="transactionPoints"
+                                    number="{pointsEarned}"
+                                    unit="Points"
+                                    state="Success"
+                                    emphasized="true"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

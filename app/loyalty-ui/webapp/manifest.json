@@ -5,16 +5,21 @@
     "id": "loyalty.ui.loyaltyui",
     "type": "application",
     "i18n": "i18n/i18n.properties",
+
     "applicationVersion": {
       "version": "1.0.0"
     },
+
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
+
     "resources": "resources.json",
+
     "sourceTemplate": {
       "id": "@sap/generator-fiori:basic",
       "version": "1.18.6"
     },
+
     "dataSources": {
       "mainService": {
         "uri": "/loyalty/",
@@ -28,6 +33,7 @@
 
   "sap.ui": {
     "technology": "UI5",
+
     "icons": {
       "icon": "",
       "favIcon": "",
@@ -36,6 +42,7 @@
       "tablet": "",
       "tablet@2": ""
     },
+
     "deviceTypes": {
       "desktop": true,
       "tablet": true,
@@ -48,6 +55,7 @@
 
     "dependencies": {
       "minUI5Version": "1.120.0",
+
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
@@ -73,6 +81,7 @@
       "": {
         "dataSource": "mainService",
         "preload": true,
+
         "settings": {
           "operationMode": "Server",
           "autoExpandSelect": true,
@@ -101,8 +110,10 @@
         "routerClass": "sap.m.routing.Router",
         "viewType": "XML",
         "viewPath": "loyalty.ui.loyaltyui.view",
+
         "controlId": "mainNavContainer",
         "controlAggregation": "pages",
+
         "async": true
       },
 
@@ -112,21 +123,25 @@
           "name": "dashboard",
           "target": "dashboard"
         },
+
         {
           "pattern": "dashboard",
           "name": "dashboardPage",
           "target": "dashboard"
         },
+
         {
           "pattern": "customers",
           "name": "customers",
           "target": "customers"
         },
+
         {
           "pattern": "transactions",
           "name": "transactions",
           "target": "transactions"
         },
+
         {
           "pattern": "redemptions",
           "name": "redemptions",

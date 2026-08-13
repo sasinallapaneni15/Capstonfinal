@@ -236,3 +236,108 @@ body {
 .serviceRow .sapMBtn {
     flex-shrink: 0;
 }
+/* =========================================================
+   TRANSACTION SUMMARY CARDS
+   ========================================================= */
+
+.transactionSummaryCards {
+    width: 100%;
+}
+
+.transactionSummaryCard {
+    width: 32%;
+    min-height: 120px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+
+    padding: 22px 20px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.transactionSummaryCard:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   SUMMARY CARD TEXT
+   ========================================================= */
+
+.summaryCardLabel {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6a6d70;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.summaryCardNumber {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.summaryCardDescription {
+    font-size: 0.875rem;
+    color: #32363a;
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   SUMMARY CARD ICON
+   ========================================================= */
+
+.summaryCardIcon {
+    color: #172b4d;
+    margin-left: 20px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .transactionSummaryCard {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .transactionSummaryCards {
+        flex-direction: column;
+    }
+
+}
+
+/* =====================================================
+   Dashboard Dialog Improvements
+   ===================================================== */
+
+.loyaltyDialog {
+    min-width: 600px;
+}
+
+.loyaltyDialog .sapMDialogScrollCont {
+    overflow-x: hidden !important;
+}
+
+.loyaltyDialog .sapMDialogScroll {
+    overflow-x: hidden !important;
+}
+
+.loyaltyDialog .sapMVBox {
+    width: 100% !important;
+}
+
+.loyaltyDialog .sapMInputBase,
+.loyaltyDialog .sapMSlt {
+    width: 100% !important;
+}

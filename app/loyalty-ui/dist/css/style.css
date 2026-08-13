@@ -1,0 +1,343 @@
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+
+/* =========================================================
+   SIDE NAVIGATION
+   ========================================================= */
+
+.loyaltyMainContainer {
+    height: 100%;
+}
+
+.sapTntToolPageMain {
+    background: #f7f8fa;
+}
+
+.sapTntSideNavigation {
+    border-right: 1px solid #d9d9d9;
+}
+
+.sapTntNavLIItem {
+    height: 48px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboardPage {
+    background: #f7f8fa;
+}
+
+.dashboardPage .sapMPageEnableScrolling {
+    background: #f7f8fa;
+}
+
+.dashboardContainer {
+    padding: 28px 32px 40px 32px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.dashboardHeader {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.dashboardTitle {
+    font-size: 28px !important;
+    font-weight: 600 !important;
+}
+
+.dashboardSubtitle {
+    color: #6a6d70;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   SECTION TITLES
+   ========================================================= */
+
+.sectionTitle {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-top: 22px !important;
+    margin-bottom: 12px !important;
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+   ========================================================= */
+
+.summaryRow {
+    gap: 16px;
+}
+
+.summaryCard {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    width: 31%;
+    min-width: 250px;
+    box-sizing: border-box;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cardLabel {
+    color: #6a6d70;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.cardNumber {
+    margin-top: 8px;
+    font-size: 26px;
+}
+
+.cardDescription {
+    color: #777;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.cardIcon {
+    font-size: 30px;
+    color: #0070f2;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   LOYALTY STATUS
+   ========================================================= */
+
+.statusRow {
+    gap: 14px;
+}
+
+.statusCard {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    width: 23%;
+    min-width: 180px;
+    box-sizing: border-box;
+}
+
+.statusIcon {
+    font-size: 24px;
+    margin-right: 14px;
+}
+
+.statusTitle {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.platinumCard {
+    border-left: 5px solid #7b61a8;
+}
+
+.goldCard {
+    border-left: 5px solid #e5a900;
+}
+
+.silverCard {
+    border-left: 5px solid #8b9298;
+}
+
+.bronzeCard {
+    border-left: 5px solid #a66a3f;
+}
+
+
+/* =========================================================
+   TOP CUSTOMERS TABLE
+   ========================================================= */
+
+.topCustomersTable {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.topCustomersTable .sapMListTblHeader {
+    background: #f5f6f7;
+}
+
+.topCustomersTable .sapMListTblCell {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+.quickActions {
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+.quickActions .sapMBtn {
+    min-width: 150px;
+}
+
+.dashboardCard {
+    min-height: 120px;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.cardLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.serviceRow {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    box-sizing: border-box;
+}
+
+.serviceIcon {
+    margin-left: 4px;
+}
+
+.serviceRow .sapMBtn {
+    flex-shrink: 0;
+}
+/* =========================================================
+   TRANSACTION SUMMARY CARDS
+   ========================================================= */
+
+.transactionSummaryCards {
+    width: 100%;
+}
+
+.transactionSummaryCard {
+    width: 32%;
+    min-height: 120px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+
+    padding: 22px 20px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.transactionSummaryCard:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   SUMMARY CARD TEXT
+   ========================================================= */
+
+.summaryCardLabel {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6a6d70;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.summaryCardNumber {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.summaryCardDescription {
+    font-size: 0.875rem;
+    color: #32363a;
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   SUMMARY CARD ICON
+   ========================================================= */
+
+.summaryCardIcon {
+    color: #172b4d;
+    margin-left: 20px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .transactionSummaryCard {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .transactionSummaryCards {
+        flex-direction: column;
+    }
+
+}
+
+/* =====================================================
+   Dashboard Dialog Improvements
+   ===================================================== */
+
+.loyaltyDialog {
+    min-width: 600px;
+}
+
+.loyaltyDialog .sapMDialogScrollCont {
+    overflow-x: hidden !important;
+}
+
+.loyaltyDialog .sapMDialogScroll {
+    overflow-x: hidden !important;
+}
+
+.loyaltyDialog .sapMVBox {
+    width: 100% !important;
+}
+
+.loyaltyDialog .sapMInputBase,
+.loyaltyDialog .sapMSlt {
+    width: 100% !important;
+}

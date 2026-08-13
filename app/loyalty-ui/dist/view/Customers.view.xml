@@ -1,0 +1,366 @@
+<mvc:View
+    controllerName="loyalty.ui.loyaltyui.controller.Customers"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="customersPage"
+        showHeader="false">
+
+        <content>
+
+            <VBox
+                id="customersContainer"
+                class="sapUiMediumMargin">
+
+                <!-- ===================================== -->
+                <!-- PAGE HEADER -->
+                <!-- ===================================== -->
+
+                <HBox
+                    id="customersHeader"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox
+                        id="customersHeaderText">
+
+                        <Title
+                            id="customersTitle"
+                            text="Customers"
+                            level="H1"/>
+
+                        <Text
+                            id="customersSubtitle"
+                            text="Manage customer information and loyalty status"/>
+
+                    </VBox>
+
+                    <HBox
+                        id="customersHeaderButtons">
+
+                        <Button
+                            id="refreshCustomersButton"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            type="Transparent"
+                            press=".onRefresh"
+                            class="sapUiSmallMarginEnd"/>
+
+                        <Button
+                            id="customersBackToDashboardButton"
+                            text="Back to Dashboard"
+                            icon="sap-icon://home"
+                            type="Transparent"
+                            press=".onBackToDashboard"/>
+
+                    </HBox>
+
+                </HBox>
+
+
+                <!-- ===================================== -->
+                <!-- CUSTOMER SUMMARY -->
+                <!-- ===================================== -->
+
+                <HBox
+                    id="customerSummary"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Stretch"
+                    class="sapUiSmallMarginBottom">
+
+
+                    <!-- ================================= -->
+                    <!-- TOTAL CUSTOMERS -->
+                    <!-- ================================= -->
+
+                    <VBox
+                        id="customerCountCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="customerCountContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="customerCountInformation">
+
+                                <Text
+                                    id="customerCountLabel"
+                                    text="TOTAL CUSTOMERS"
+                                    class="cardLabel"/>
+
+                                <ObjectNumber
+                                    id="customerCountNumber"
+                                    number="{summary>/customerCount}"
+                                    unit="Customers"/>
+
+                                <Text
+                                    id="customerCountDescription"
+                                    text="Registered customers"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="customerCountIcon"
+                                src="sap-icon://group"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ================================= -->
+                    <!-- ACTIVE CUSTOMERS -->
+                    <!-- ================================= -->
+
+                    <VBox
+                        id="activeCustomerCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="activeCustomerContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="activeCustomerInformation">
+
+                                <Text
+                                    id="activeCustomerLabel"
+                                    text="ACTIVE CUSTOMERS"
+                                    class="cardLabel"/>
+
+                                <ObjectNumber
+                                    id="activeCustomerNumber"
+                                    number="{summary>/activeCustomerCount}"
+                                    unit="Customers"/>
+
+                                <Text
+                                    id="activeCustomerDescription"
+                                    text="Customers with loyalty points"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="activeCustomerIcon"
+                                src="sap-icon://customer"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ================================= -->
+                    <!-- TOTAL POINTS -->
+                    <!-- ================================= -->
+
+                    <VBox
+                        id="customerPointsCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="customerPointsContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="customerPointsInformation">
+
+                                <Text
+                                    id="customerPointsLabel"
+                                    text="TOTAL POINTS"
+                                    class="cardLabel"/>
+
+                                <ObjectNumber
+                                    id="customerPointsNumber"
+                                    number="{summary>/pointsCount}"
+                                    unit="Points"/>
+
+                                <Text
+                                    id="customerPointsDescription"
+                                    text="Available customer points"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="customerPointsIcon"
+                                src="sap-icon://favorite"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ===================================== -->
+                <!-- CUSTOMER LIST HEADER -->
+                <!-- ===================================== -->
+
+                <HBox
+                    id="customerListHeader"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+                    <Title
+                        id="customerListTitle"
+                        text="Customer List"
+                        level="H2"/>
+
+                    <Text
+                        id="customerListCount"
+                        text="{summary>/customerCount} Customers"/>
+
+                </HBox>
+
+
+                <!-- ===================================== -->
+                <!-- CUSTOMER TABLE -->
+                <!-- ===================================== -->
+
+                <Table
+                    id="customersTable"
+                    width="100%"
+                    items="{
+                        path: '/Customers',
+                        sorter: {
+                            path: 'name'
+                        }
+                    }"
+                    growing="true"
+                    growingThreshold="10"
+                    noDataText="No customers found"
+                    mode="None"
+                    class="sapUiResponsiveMargin">
+
+
+                    <!-- ================================= -->
+                    <!-- TABLE COLUMNS -->
+                    <!-- ================================= -->
+
+                    <columns>
+
+                        <Column
+                            id="customerNameColumn"
+                            width="25%">
+
+                            <Text
+                                id="customerNameColumnText"
+                                text="Name"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="customerEmailColumn"
+                            width="30%">
+
+                            <Text
+                                id="customerEmailColumnText"
+                                text="Email"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="customerTierColumn"
+                            width="20%"
+                            hAlign="Center">
+
+                            <Text
+                                id="customerTierColumnText"
+                                text="Loyalty Tier"/>
+
+                        </Column>
+
+
+                        <Column
+                            id="customerPointsColumn"
+                            width="25%"
+                            hAlign="End">
+
+                            <Text
+                                id="customerPointsColumnText"
+                                text="Total Points"/>
+
+                        </Column>
+
+                    </columns>
+
+
+                    <!-- ================================= -->
+                    <!-- TABLE ROW -->
+                    <!-- ================================= -->
+
+                    <items>
+
+                        <ColumnListItem
+                            id="customerTableRow"
+                            type="Active"
+                            press=".onCustomerPress">
+
+                            <cells>
+
+                                <!-- NAME -->
+
+                                <Text
+                                    id="customerNameCell"
+                                    text="{name}"
+                                    wrapping="false"/>
+
+
+                                <!-- EMAIL -->
+
+                                <Text
+                                    id="customerEmailCell"
+                                    text="{email}"
+                                    wrapping="false"/>
+
+
+                                <!-- LOYALTY TIER -->
+
+                                <ObjectStatus
+                                    id="customerTierCell"
+                                    text="{tier}"
+                                    state="None"/>
+
+
+                                <!-- TOTAL POINTS -->
+
+                                <ObjectNumber
+                                    id="customerPointsCell"
+                                    number="{totalPoints}"
+                                    unit="Points"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/mvc/Controller"],function(e){"use strict";return e.extend("loyalty.ui.loyaltyui.controller.App",{onInit:function(){var e=this.getOwnerComponent().getRouter();e.initialize()},onNavigationSelect:function(e){var t=e.getParameter("item").getKey();var n=this.getOwnerComponent().getRouter();if(t==="dashboard"){n.navTo("dashboard")}else if(t==="customers"){n.navTo("customers")}else if(t==="transactions"){n.navTo("transactions")}else if(t==="redemptions"){n.navTo("redemptions")}}})});
+//# sourceMappingURL=App.controller.js.map
