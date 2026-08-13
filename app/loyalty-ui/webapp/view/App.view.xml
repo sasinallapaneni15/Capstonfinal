@@ -1,0 +1,59 @@
+<mvc:View
+    controllerName="loyalty.ui.loyaltyui.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+
+    <tnt:ToolPage
+        id="toolPage">
+
+        <tnt:sideContent>
+
+            <tnt:SideNavigation
+                id="sideNavigation"
+                itemSelect=".onNavigationSelect">
+
+                <tnt:NavigationList
+                    id="navigationList">
+
+                    <tnt:NavigationListItem
+                        id="dashboardNavigationItem"
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        key="dashboard"/>
+
+                    <tnt:NavigationListItem
+                        id="customersNavigationItem"
+                        text="Customers"
+                        icon="sap-icon://customer"
+                        key="customers"/>
+
+                    <tnt:NavigationListItem
+                        id="transactionsNavigationItem"
+                        text="Transactions"
+                        icon="sap-icon://cart"
+                        key="transactions"/>
+
+                    <tnt:NavigationListItem
+                        id="redemptionsNavigationItem"
+                        text="Redemptions"
+                        icon="sap-icon://present"
+                        key="redemptions"/>
+
+                </tnt:NavigationList>
+
+            </tnt:SideNavigation>
+
+        </tnt:sideContent>
+
+
+        <tnt:mainContents>
+
+            <NavContainer
+                id="mainNavContainer"/>
+
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

@@ -1,0 +1,419 @@
+<mvc:View
+    controllerName="loyalty.ui.loyaltyui.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="dashboardPage"
+        showHeader="false">
+
+        <content>
+
+            <VBox
+                id="dashboardContainer"
+                class="sapUiMediumMargin">
+
+                <!-- ============================= -->
+                <!-- HEADER -->
+                <!-- ============================= -->
+
+                <VBox
+                    id="dashboardHeader"
+                    class="sapUiSmallMarginBottom">
+
+                    <Title
+                        id="dashboardMainTitle"
+                        text="Loyalty Management Dashboard"
+                        level="H1"/>
+
+                    <Text
+                        id="dashboardWelcomeText"
+                        text="Overview of your customer loyalty program"/>
+
+                </VBox>
+
+
+                <!-- ============================= -->
+                <!-- CUSTOMER OVERVIEW -->
+                <!-- ============================= -->
+
+                <Title
+                    id="overviewTitle"
+                    text="Customer Overview"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"/>
+
+
+                <HBox
+                    id="summaryCardsContainer"
+                    width="100%"
+                    justifyContent="SpaceBetween"
+                    alignItems="Stretch"
+                    class="sapUiSmallMarginBottom">
+
+
+                    <!-- TOTAL CUSTOMERS -->
+
+                    <VBox
+                        id="totalCustomersCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="totalCustomersCardContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="totalCustomersInformation">
+
+                                <Text
+                                    id="totalCustomersLabel"
+                                    text="TOTAL CUSTOMERS"
+                                    class="cardLabel"/>
+
+                                <ObjectNumber
+                                    id="totalCustomersNumber"
+                                    number="{/totalCustomers}"
+                                    unit="Customers"/>
+
+                                <Text
+                                    id="totalCustomersDescription"
+                                    text="Registered customers"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="totalCustomersIcon"
+                                src="sap-icon://group"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- ACTIVE CUSTOMERS -->
+
+                    <VBox
+                        id="activeCustomersCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="activeCustomersCardContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="activeCustomersInformation">
+
+                                <Text
+                                    id="activeCustomersLabel"
+                                    text="ACTIVE CUSTOMERS"
+                                    class="cardLabel"/>
+
+                                <ObjectNumber
+                                    id="activeCustomersNumber"
+                                    number="{/activeCustomers}"
+                                    unit="Customers"/>
+
+                                <Text
+                                    id="activeCustomersDescription"
+                                    text="Customers with available points"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="activeCustomersIcon"
+                                src="sap-icon://customer"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+
+                    <!-- AVAILABLE POINTS -->
+
+                    <VBox
+                        id="availablePointsCard"
+                        width="32%"
+                        class="dashboardCard">
+
+                        <HBox
+                            id="availablePointsCardContent"
+                            width="100%"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
+
+                            <VBox
+                                id="availablePointsInformation">
+
+                                <Text
+                                    id="availablePointsLabel"
+                                    text="AVAILABLE POINTS"
+                                    class="cardLabel"/>
+
+                                <ObjectNumber
+                                    id="availablePointsNumber"
+                                    number="{/totalPoints}"
+                                    unit="Points"/>
+
+                                <Text
+                                    id="availablePointsDescription"
+                                    text="Total customer loyalty points"/>
+
+                            </VBox>
+
+                            <core:Icon
+                                id="availablePointsIcon"
+                                src="sap-icon://favorite"
+                                size="2rem"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <!-- ============================= -->
+                <!-- MAIN SERVICES -->
+                <!-- ============================= -->
+
+                <Title
+                    id="mainServicesTitle"
+                    text="Main Services"
+                    level="H2"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"/>
+
+
+                <!-- CUSTOMER MANAGEMENT -->
+
+                <HBox
+                    id="customerManagementService"
+                    width="100%"
+                    height="4.5rem"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="serviceRow">
+
+                    <HBox
+                        id="customerManagementLeft"
+                        width="75%"
+                        alignItems="Center">
+
+                        <core:Icon
+                            id="customerManagementServiceIcon"
+                            src="sap-icon://customer"
+                            size="1.7rem"
+                            class="serviceIcon"/>
+
+                        <VBox
+                            id="customerManagementServiceText"
+                            class="sapUiSmallMarginBegin">
+
+                            <Title
+                                id="customerManagementServiceTitle"
+                                text="Customer Management"
+                                level="H4"/>
+
+                            <Text
+                                id="customerManagementServiceDescription"
+                                text="Manage customer information, loyalty status and available points."/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        id="openCustomersButton"
+                        width="10rem"
+                        text="Open Customers"
+                        icon="sap-icon://navigation-right-arrow"
+                        iconFirst="false"
+                        type="Transparent"
+                        press=".onOpenCustomers"/>
+
+                </HBox>
+
+
+                <!-- TRANSACTIONS -->
+
+                <HBox
+                    id="transactionService"
+                    width="100%"
+                    height="4.5rem"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="serviceRow">
+
+                    <HBox
+                        id="transactionServiceLeft"
+                        width="75%"
+                        alignItems="Center">
+
+                        <core:Icon
+                            id="transactionServiceIcon"
+                            src="sap-icon://cart"
+                            size="1.7rem"
+                            class="serviceIcon"/>
+
+                        <VBox
+                            id="transactionServiceText"
+                            class="sapUiSmallMarginBegin">
+
+                            <Title
+                                id="transactionServiceTitle"
+                                text="Purchase Transactions"
+                                level="H4"/>
+
+                            <Text
+                                id="transactionServiceDescription"
+                                text="View customer purchases and earned loyalty points."/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        id="openTransactionsButton"
+                        width="10rem"
+                        text="Open Transactions"
+                        icon="sap-icon://navigation-right-arrow"
+                        iconFirst="false"
+                        type="Transparent"
+                        press=".onOpenTransactions"/>
+
+                </HBox>
+
+
+                <!-- REDEMPTIONS -->
+
+                <HBox
+                    id="redemptionService"
+                    width="100%"
+                    height="4.5rem"
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="serviceRow">
+
+                    <HBox
+                        id="redemptionServiceLeft"
+                        width="75%"
+                        alignItems="Center">
+
+                        <core:Icon
+                            id="redemptionServiceIcon"
+                            src="sap-icon://present"
+                            size="1.7rem"
+                            class="serviceIcon"/>
+
+                        <VBox
+                            id="redemptionServiceText"
+                            class="sapUiSmallMarginBegin">
+
+                            <Title
+                                id="redemptionServiceTitle"
+                                text="Reward Redemptions"
+                                level="H4"/>
+
+                            <Text
+                                id="redemptionServiceDescription"
+                                text="View redeemed rewards and points used by customers."/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <Button
+                        id="openRedemptionsButton"
+                        width="10rem"
+                        text="Open Redemptions"
+                        icon="sap-icon://navigation-right-arrow"
+                        iconFirst="false"
+                        type="Transparent"
+                        press=".onOpenRedemptions"/>
+
+                </HBox>
+
+
+                <!-- ============================= -->
+                <!-- QUICK ACTIONS -->
+                <!-- ============================= -->
+
+                <Title
+                    id="quickActionsTitle"
+                    text="Quick Actions"
+                    level="H2"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"/>
+
+
+                <HBox
+                    id="quickActionsContainer"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <Button
+                        id="newCustomerButton"
+                        text="New Customer"
+                        icon="sap-icon://add-contact"
+                        type="Emphasized"
+                        press=".onNewCustomer"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <Button
+                        id="recordTransactionButton"
+                        text="Record Transaction"
+                        icon="sap-icon://cart"
+                        press=".onRecordTransaction"
+                        class="sapUiSmallMarginEnd"/>
+
+                    <Button
+                        id="redeemRewardButton"
+                        text="Redeem Reward"
+                        icon="sap-icon://present"
+                        press=".onRedeemReward"/>
+
+                </HBox>
+
+
+                <!-- ============================= -->
+                <!-- RECENT ACTIVITY -->
+                <!-- ============================= -->
+
+                <Title
+                    id="recentActivityTitle"
+                    text="Recent Activity"
+                    level="H2"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"/>
+
+
+                <List
+                    id="recentActivityList"
+                    width="100%"
+                    items="{/recentActivities}"
+                    growing="true"
+                    growingThreshold="5"
+                    noDataText="No recent activity available">
+
+                    <StandardListItem
+                        id="recentActivityItem"
+                        title="{customerName}"
+                        description="{description}"
+                        info="{points}"
+                        icon="sap-icon://history"/>
+
+                </List>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
